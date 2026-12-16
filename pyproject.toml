@@ -1,0 +1,12 @@
+[project]
+name = "net-auto-nl-hugo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "click>=8.5.1",
+    "environs>=15.3.0",
+    "httpx>=0.29.0",
+    "pyyaml>=6.0.5",
+]

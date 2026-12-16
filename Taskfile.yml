@@ -1,6 +1,11 @@
 # yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 
+vars:
+  # Keep in sync with HUGO_VERSION in vercel.json.
+  HUGO_VERSION: 0.170.1
+  HUGO: ./bin/hugo
+
 tasks:
   default:
     cmds:
@@ -14,12 +19,17 @@ tasks:
       - task: init:git
 
   init:hugo:
-    internal: true
+    desc: Install the pinned Hugo version into ./bin
     platforms: [darwin]
     status:
-      - test -f /opt/homebrew/bin/hugo
+      - '{{.HUGO}} version | grep -q "v{{.HUGO_VERSION}}"'
     cmds:
-      - brew install hugo
+      - |
+        tmp=$(mktemp -d)
+        curl -fsSL -o "$tmp/hugo.pkg" https://github.com/gohugoio/hugo/releases/download/v{{.HUGO_VERSION}}/hugo_{{.HUGO_VERSION}}_darwin-universal.pkg
+        pkgutil --expand-full "$tmp/hugo.pkg" "$tmp/x"
+        mkdir -p bin && mv "$tmp/x/Payload/hugo" {{.HUGO}}
+        rm -rf "$tmp"
 
   init:git:
     internal: true
@@ -36,22 +46,25 @@ tasks:
       - git submodule update --remote --merge
 
   build:
+    deps: [init:hugo]
     desc: Build the site into public/
     cmds:
-      - hugo --gc
+      - "{{.HUGO}} --gc"
 
   build:strict:
+    deps: [init:hugo]
     desc: Build and fail on any warning (equivalent of the old mkdocs --strict)
     cmds:
-      - hugo --gc --printPathWarnings --panicOnWarning
+      - "{{.HUGO}} --gc --printPathWarnings --panicOnWarning"
 
   serve:
+    deps: [init:hugo]
     desc: Serve the site locally on http://localhost:1313/
     aliases:
       - present
     cmds:
       - open http://localhost:1313/
-      - hugo serve --buildDrafts --buildFuture -w
+      - "{{.HUGO}} serve --buildDrafts --buildFuture -w"
 
   ### Events
   event:
