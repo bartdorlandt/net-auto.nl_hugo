@@ -9,7 +9,7 @@ showPagination: false
 showTableOfContents: false
 ---
 
-Want to host a meetup, sponsor, speak, or just say hello? Send us a message.
+Can your company offer a location to host a meetup? Want to sponsor, speak, or just say hello? Send us a message.
 
 Prefer chat? Join the community on Slack.
 

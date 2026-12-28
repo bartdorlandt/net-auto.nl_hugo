@@ -55,7 +55,8 @@ We organize regular meetups featuring interesting talks and networking opportuni
 
 <div class="topology-container">
 <h3>🤝 Looking for Hosts & Sponsors</h3>
-<p>We are actively seeking companies and organizations to host our upcoming meetups. As a host or sponsor, you'll:</p>
+<p>Every meetup takes place at a host's own location. We are looking for companies and organizations that can offer a venue for our upcoming meetups: a room for 40+ people, a projector or screen, and pizza and drinks (or a sponsor who covers them). We take care of the program, speakers and registrations.</p>
+<p>As a host or sponsor, you'll:</p>
 
   <ul>
     <li><b>Connect</b> with 100+ network automation professionals</li>
